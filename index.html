@@ -1,27 +1,41 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amigo Invisible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arsenal:ital,wght@0,400;0,700;1,400;1,700&family=Chilanka&family=Henny+Penny&family=Permanent+Marker&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #02200c;
+      --card: #510918;
       --card-light: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #e11d48;
-      --primary-hover: #be123c;
+      --primary: #184705;
+      --primary-hover: #1c5f02;
       --whatsapp: #22c55e;
       --whatsapp-hover: #16a34a;
       --border: #334155;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Arsenal", sans-serif;
+    }
 
     body {
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(2, 20, 10, 0.58), rgba(2, 20, 10, 0.72)),
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRT0zzUu6LTj87EZ4pAYWwg332cFS6V5cGNDeSM4VwqgH5jHZYO18gmnI6q&s=10");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -32,24 +46,36 @@
     .container {
       width: 100%;
       max-width: 480px;
-      margin: auto 0;
+      margin: auto 0 0;
     }
 
     .card {
-      background: var(--card);
+      background: rgba(15, 23, 18, 0.9);
       border: 1px solid var(--border);
-      border-radius: 16px;
       padding: 24px 20px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.4));
+    }
+
+    .sawtooth {
+      clip-path: polygon(
+        0 8px, 10% 0, 20% 8px, 30% 0, 40% 8px, 50% 0, 60% 8px, 70% 0, 80% 8px, 90% 0, 100% 8px,
+        calc(100% - 6px) 10%, 100% 20%, calc(100% - 6px) 30%, 100% 40%, calc(100% - 6px) 50%,
+        100% 60%, calc(100% - 6px) 70%, 100% 80%, calc(100% - 6px) 90%, 100% calc(100% - 8px),
+        90% 100%, 80% calc(100% - 8px), 70% 100%, 60% calc(100% - 8px), 50% 100%,
+        40% calc(100% - 8px), 30% 100%, 20% calc(100% - 8px), 10% 100%, 0 calc(100% - 8px),
+        6px 90%, 0 80%, 6px 70%, 0 60%, 6px 50%, 0 40%, 6px 30%, 0 20%, 6px 10%
+      );
     }
 
     h1 {
+      font-family: "Henny Penny", cursive;
       font-size: 1.5rem;
       text-align: center;
       margin-bottom: 6px;
     }
 
     .subtitle {
+      font-family: "Chilanka", cursive;
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
@@ -65,10 +91,12 @@
       margin-top: 14px;
     }
 
-    input, select, textarea {
+    input,
+    select,
+    textarea {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 10px;
+      border-radius: 0;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
@@ -76,7 +104,9 @@
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus,
+    select:focus,
+    textarea:focus {
       border-color: var(--primary);
     }
 
@@ -87,7 +117,7 @@
 
     button {
       border: none;
-      border-radius: 10px;
+      border-radius: 0;
       padding: 12px 16px;
       font-size: 0.95rem;
       font-weight: 600;
@@ -95,7 +125,9 @@
       transition: background 0.15s, transform 0.1s;
     }
 
-    button:active { transform: scale(0.98); }
+    button:active {
+      transform: scale(0.98);
+    }
 
     .btn-primary {
       background: var(--primary);
@@ -105,7 +137,10 @@
       padding: 14px;
       font-size: 1rem;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
 
     .btn-secondary {
       background: var(--card-light);
@@ -119,7 +154,11 @@
       padding: 8px 12px;
       font-size: 0.85rem;
     }
-    .btn-whatsapp:hover { background: var(--whatsapp-hover); color: #fff; }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+      color: #fff;
+    }
 
     .btn-copy {
       background: var(--card-light);
@@ -138,7 +177,7 @@
     .chip {
       background: var(--card-light);
       padding: 6px 12px;
-      border-radius: 20px;
+      border-radius: 0;
       font-size: 0.9rem;
       display: inline-flex;
       align-items: center;
@@ -157,7 +196,6 @@
       align-items: center;
       background: var(--bg);
       padding: 8px 12px;
-      border-radius: 8px;
       margin-top: 8px;
       font-size: 0.88rem;
       border: 1px solid var(--border);
@@ -169,7 +207,6 @@
       align-items: center;
       background: var(--bg);
       padding: 12px 14px;
-      border-radius: 12px;
       margin-bottom: 10px;
       border: 1px solid var(--border);
       gap: 10px;
@@ -193,13 +230,14 @@
       border: 1px solid var(--primary);
       color: #fda4af;
       padding: 10px 12px;
-      border-radius: 10px;
       font-size: 0.88rem;
       margin-top: 14px;
       display: none;
     }
 
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
 
     /* Vista participante */
     .reveal-box {
@@ -208,42 +246,42 @@
     }
 
     .giver-badge {
-      display: inline-block;
-      background: var(--card-light);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.9rem;
+      display: block;
+      max-width: 100%;
+      padding: 0;
+      font-family: "Chilanka", cursive;
+      font-size: 1.05rem;
+      line-height: 1.4;
       margin-bottom: 16px;
-      color: #e2e8f0;
+      color: var(--text);
     }
 
-    .target-card {
-      background: linear-gradient(135deg, #e11d48, #9f1239);
-      padding: 28px 16px;
-      border-radius: 14px;
-      margin: 18px 0;
-      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+    .giver-badge strong {
+      font-size: 1.15em;
     }
 
     .target-label {
       font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      opacity: 0.9;
-      margin-bottom: 6px;
+      color: #fecdd3;
+      margin: 24px 0 8px;
     }
 
     .target-name {
-      font-size: 2rem;
+      font-family: "Permanent Marker", cursive;
+      font-size: clamp(2.5rem, 12vw, 4rem);
       font-weight: 800;
       word-break: break-word;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
     }
 
     .note-box {
       background: var(--bg);
       border: 1px solid var(--border);
       padding: 12px;
-      border-radius: 10px;
       font-size: 0.9rem;
       color: #cbd5e1;
       margin-top: 14px;
@@ -261,17 +299,12 @@
     }
   </style>
 </head>
+
 <body>
   <div class="container">
     <!-- VISTA 1: CONFIGURACIÓN DEL SORTEO -->
-    <div id="view-setup" class="card">
-      <h1>🎁 Amigo Invisible</h1>
-
-      <label for="event-title">Nombre del grupo o evento</label>
-      <input type="text" id="event-title" value="Amigo Invisible 2026" placeholder="Ej: Cena de Navidad" />
-
-      <label for="event-note">Presupuesto o detalles (opcional)</label>
-      <textarea id="event-note" rows="2" placeholder="Ej: Presupuesto máximo 20 €. Entregamos los regalos el día 24."></textarea>
+    <div id="view-setup" class="card sawtooth">
+      <h1>🎁Amigo Invisible de Berryboo🎄</h1>
 
       <label for="participant-input">Participantes (mínimo 3)</label>
       <div class="row">
@@ -296,7 +329,7 @@
     </div>
 
     <!-- VISTA 2: ENLACES GENERADOS (SIN SPOILERS) -->
-    <div id="view-results" class="card hidden">
+    <div id="view-results" class="card sawtooth hidden">
       <h1>✅ ¡Sorteo listo!</h1>
       <p class="subtitle">Envía a cada persona su enlace privado. Tú no verás a quién le toca.</p>
 
@@ -308,25 +341,24 @@
     </div>
 
     <!-- VISTA 3: PANTALLA DEL PARTICIPANTE -->
-    <div id="view-reveal" class="card hidden">
+    <div id="view-reveal" class="card sawtooth hidden">
       <div class="reveal-box">
-        <h1 id="reveal-title">🎁 Amigo Invisible</h1>
-        <div class="giver-badge">Hola, <strong id="reveal-giver"></strong></div>
+        <h1 id="reveal-title">🎁Amigo Invisible de Berryboo🎄</h1>
+        <div class="giver-badge">Enlace único de <strong id="reveal-giver"></strong></div>
 
         <div id="reveal-cover">
           <button type="button" class="btn-primary" onclick="showTarget()">
-            👀 Tocar para descubrir
+            Dale pa saber a quién te toca regalar
           </button>
         </div>
 
         <div id="reveal-content" class="hidden">
-          <div class="target-card">
-            <div class="target-label">Tienes que regalar a</div>
-            <div class="target-name" id="reveal-target"></div>
-          </div>
-          <div id="reveal-note" class="note-box hidden"></div>
+          <div class="target-label">Tu amigo invisible es</div>
+          <div class="target-name" id="reveal-target"></div>
+          <div id="reveal-note" class="note-box sawtooth">Entre 5 y 15 euriscos. Rata o Señor</div>
           <p class="subtitle" style="margin-top: 14px; margin-bottom: 0;">
-            🤫 Guarda el secreto. No borres este enlace por si necesitas volver a mirarlo. No reenvíes el enlace a nadie, podrán ver tu amigo invisible.
+            🤫 Guarda el secreto y apúntatelo por ahí pa no olvidarte. No reenvíes el
+            enlace a nadie, que si no lo ven ellos también.
           </p>
         </div>
       </div>
@@ -338,50 +370,48 @@
     let exclusions = [];
 
     // Codificación UTF-8 segura en Base64 URL-safe para evitar fallos con tildes, ñ o emojis en WhatsApp
-    function encodePayload(giver, receiver, note, title) {
-  const cleanNote = (note || "").replace(/\|/g, "-");
-  const cleanTitle = (title || "").replace(/\|/g, "-");
-  const raw = `${giver}|${receiver}|${cleanNote}|${cleanTitle}`;
-  const bytes = new TextEncoder().encode(raw);
-  let bin = "";
-  bytes.forEach(b => bin += String.fromCharCode(b));
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
+    function encodePayload(giver, receiver) {
+      const raw = `${giver}|${receiver}`;
+      const bytes = new TextEncoder().encode(raw);
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
 
-function decodePayload(str) {
-  let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
-  while (b64.length % 4) b64 += "=";
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  const [g, r, m, t] = new TextDecoder().decode(bytes).split("|");
-  return { g, r, m, t };
-}
+    function decodePayload(str) {
+      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const [g, r, m, t] = new TextDecoder().decode(bytes).split("|");
+      return { g, r, m, t };
+    }
 
-window.addEventListener("DOMContentLoaded", () => {
-  const hash = window.location.hash.slice(1);
-  if (hash) {
-    try {
-      const data = decodePayload(hash);
-      if (data && data.g && data.r) {
-        document.getElementById("view-setup").classList.add("hidden");
-        document.getElementById("view-reveal").classList.remove("hidden");
-        if (data.t && data.t.trim() !== "") {
-          document.getElementById("reveal-title").textContent = "🎁 " + data.t;
-        }
-        document.getElementById("reveal-giver").textContent = data.g;
-        document.getElementById("reveal-target").textContent = data.r;
-        if (data.m && data.m.trim() !== "") {
-          const noteEl = document.getElementById("reveal-note");
-          noteEl.textContent = data.m;
-          noteEl.classList.remove("hidden");
+    window.addEventListener("DOMContentLoaded", () => {
+      const hash = window.location.hash.slice(1);
+      if (hash) {
+        try {
+          const data = decodePayload(hash);
+          if (data && data.g && data.r) {
+            document.getElementById("view-setup").classList.add("hidden");
+            document.getElementById("view-reveal").classList.remove("hidden");
+            if (data.t && data.t.trim() !== "") {
+              document.getElementById("reveal-title").textContent = "🎁 " + data.t;
+            }
+            document.getElementById("reveal-giver").textContent = data.g;
+            document.getElementById("reveal-target").textContent = data.r;
+            if (data.m && data.m.trim() !== "") {
+              const noteEl = document.getElementById("reveal-note");
+              noteEl.textContent = data.m;
+              noteEl.classList.remove("hidden");
+            }
+          }
+        } catch (e) {
+          console.error("Enlace inválido", e);
         }
       }
-    } catch (e) {
-      console.error("Enlace inválido", e);
-    }
-  }
-});
+    });
 
     document.getElementById("participant-input").addEventListener("keypress", (e) => {
       if (e.key === "Enter") {
@@ -474,7 +504,7 @@ window.addEventListener("DOMContentLoaded", () => {
       list.innerHTML = "";
       exclusions.forEach(([a, b], idx) => {
         const div = document.createElement("div");
-        div.className = "exclusion-item";
+        div.className = "exclusion-item sawtooth";
         div.innerHTML = `<span>🚫 <strong>${escapeHtml(a)}</strong> ↔ <strong>${escapeHtml(b)}</strong></span>
                          <span style="color:#fca5a5;cursor:pointer;font-weight:bold;" onclick="removeExclusion(${idx})">✕</span>`;
         list.appendChild(div);
@@ -531,21 +561,21 @@ window.addEventListener("DOMContentLoaded", () => {
       }
 
       const title = document.getElementById("event-title")?.value.trim() || "";
-const note = document.getElementById("event-note")?.value.trim() || "";
-const baseUrl = window.location.origin + window.location.pathname;
+      const note = document.getElementById("event-note")?.value.trim() || "";
+      const baseUrl = window.location.origin + window.location.pathname;
 
-const resultsList = document.getElementById("results-list");
-resultsList.innerHTML = "";
+      const resultsList = document.getElementById("results-list");
+      resultsList.innerHTML = "";
 
-participants.forEach((giver, idx) => {
-  const receiver = receivers[idx];
-  const token = encodePayload(giver, receiver, note, title);
-  const link = `${baseUrl}#${token}`;
-  const waText = encodeURIComponent(`🎁 ¡Hola ${giver}! Este es tu enlace privado del Amigo Invisible:\n${link}`);
+      participants.forEach((giver, idx) => {
+        const receiver = receivers[idx];
+        const token = encodePayload(giver, receiver);
+        const link = `${baseUrl}#${token}`;
+        const waText = encodeURIComponent(`🎁 ¡Hola ${giver}! Este es tu enlace privado del Amigo Invisible:\n${link}`);
 
-  const row = document.createElement("div");
-  row.className = "result-row";
-  row.innerHTML = `
+        const row = document.createElement("div");
+        row.className = "result-row sawtooth";
+        row.innerHTML = `
     <div class="result-name">${escapeHtml(giver)}</div>
     <div class="result-actions">
       <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" style="text-decoration:none;">
@@ -554,8 +584,8 @@ participants.forEach((giver, idx) => {
       <button type="button" class="btn-copy" onclick="copyLink(this, '${link}')">Copiar</button>
     </div>
   `;
-  resultsList.appendChild(row);
-});
+        resultsList.appendChild(row);
+      });
 
       document.getElementById("view-setup").classList.add("hidden");
       document.getElementById("view-results").classList.remove("hidden");
@@ -588,5 +618,5 @@ participants.forEach((giver, idx) => {
     }
   </script>
 </body>
-  </html>
-  
+
+</html>
