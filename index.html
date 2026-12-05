@@ -338,47 +338,40 @@
     let exclusions = [];
 
     // Codificación UTF-8 segura en Base64 URL-safe para evitar fallos con tildes, ñ o emojis en WhatsApp
-    function encodePayload(obj) {
-      const json = JSON.stringify(obj);
-      const bytes = new TextEncoder().encode(json);
-      let bin = "";
-      bytes.forEach(b => bin += String.fromCharCode(b));
-      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    }
+    function encodePayload(giver, receiver) {
+  const raw = `${giver}|${receiver}`;
+  const bytes = new TextEncoder().encode(raw);
+  let bin = "";
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
 
-    function decodePayload(str) {
-      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
-      while (b64.length % 4) b64 += "=";
-      const bin = atob(b64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return JSON.parse(new TextDecoder().decode(bytes));
-    }
+function decodePayload(str) {
+  let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const [g, r] = new TextDecoder().decode(bytes).split("|");
+  return { g, r };
+}
 
-    // Comprobar al cargar si la URL trae un resultado en el #hash
-    window.addEventListener("DOMContentLoaded", () => {
-      const hash = window.location.hash.slice(1);
-      if (hash) {
-        try {
-          const data = decodePayload(hash);
-          if (data && data.g && data.r) {
-            document.getElementById("view-setup").classList.add("hidden");
-            document.getElementById("view-reveal").classList.remove("hidden");
-            document.getElementById("reveal-title").textContent = "🎁 " + (data.t || "Amigo Invisible");
-            document.getElementById("reveal-giver").textContent = data.g;
-            document.getElementById("reveal-target").textContent = data.r;
-            if (data.m && data.m.trim() !== "") {
-              const noteEl = document.getElementById("reveal-note");
-              noteEl.textContent = data.m;
-              noteEl.classList.remove("hidden");
-            }
-            return;
-          }
-        } catch (e) {
-          console.error("Enlace inválido", e);
-        }
+window.addEventListener("DOMContentLoaded", () => {
+  const hash = window.location.hash.slice(1);
+  if (hash) {
+    try {
+      const data = decodePayload(hash);
+      if (data && data.g && data.r) {
+        document.getElementById("view-setup").classList.add("hidden");
+        document.getElementById("view-reveal").classList.remove("hidden");
+        document.getElementById("reveal-giver").textContent = data.g;
+        document.getElementById("reveal-target").textContent = data.r;
       }
-    });
+    } catch (e) {
+      console.error("Enlace inválido", e);
+    }
+  }
+});
 
     document.getElementById("participant-input").addEventListener("keypress", (e) => {
       if (e.key === "Enter") {
@@ -534,25 +527,25 @@
       const resultsList = document.getElementById("results-list");
       resultsList.innerHTML = "";
 
-      participants.forEach((giver, idx) => {
-        const receiver = receivers[idx];
-        const token = encodePayload({ g: giver, r: receiver, t: title, m: note });
-        const link = `${baseUrl}#${token}`;
-        const waText = encodeURIComponent(`🎁 ¡Hola ${giver}! Ya tenemos el sorteo de *${title}*.\n\nEntra en tu enlace privado para ver a quién te ha tocado regalar:\n${link}`);
+     participants.forEach((giver, idx) => {
+  const receiver = receivers[idx];
+  const token = encodePayload(giver, receiver);
+  const link = `${baseUrl}#${token}`;
+  const waText = encodeURIComponent(`🎁 ¡Hola ${giver}! Este es tu enlace privado del Amigo Invisible:\n${link}`);
 
-        const row = document.createElement("div");
-        row.className = "result-row";
-        row.innerHTML = `
-          <div class="result-name">${escapeHtml(giver)}</div>
-          <div class="result-actions">
-            <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" style="text-decoration:none;">
-              <button type="button" class="btn-whatsapp">WhatsApp</button>
-            </a>
-            <button type="button" class="btn-copy" onclick="copyLink(this, '${link}')">Copiar</button>
-          </div>
-        `;
-        resultsList.appendChild(row);
-      });
+  const row = document.createElement("div");
+  row.className = "result-row";
+  row.innerHTML = `
+    <div class="result-name">${escapeHtml(giver)}</div>
+    <div class="result-actions">
+      <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" style="text-decoration:none;">
+        <button type="button" class="btn-whatsapp">WhatsApp</button>
+      </a>
+      <button type="button" class="btn-copy" onclick="copyLink(this, '${link}')">Copiar</button>
+    </div>
+  `;
+  resultsList.appendChild(row);
+});
 
       document.getElementById("view-setup").classList.add("hidden");
       document.getElementById("view-results").classList.remove("hidden");
@@ -576,12 +569,6 @@
     function showTarget() {
       document.getElementById("reveal-cover").classList.add("hidden");
       document.getElementById("reveal-content").classList.remove("hidden");
-    }
-
-    function goToOrganizer() {
-      window.history.replaceState(null, "", window.location.pathname);
-      document.getElementById("view-reveal").classList.add("hidden");
-      document.getElementById("view-setup").classList.remove("hidden");
     }
 
     function escapeHtml(str) {
