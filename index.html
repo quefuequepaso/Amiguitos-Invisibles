@@ -338,8 +338,10 @@
     let exclusions = [];
 
     // Codificación UTF-8 segura en Base64 URL-safe para evitar fallos con tildes, ñ o emojis en WhatsApp
-    function encodePayload(giver, receiver) {
-  const raw = `${giver}|${receiver}`;
+    function encodePayload(giver, receiver, note, title) {
+  const cleanNote = (note || "").replace(/\|/g, "-");
+  const cleanTitle = (title || "").replace(/\|/g, "-");
+  const raw = `${giver}|${receiver}|${cleanNote}|${cleanTitle}`;
   const bytes = new TextEncoder().encode(raw);
   let bin = "";
   bytes.forEach(b => bin += String.fromCharCode(b));
@@ -352,8 +354,8 @@ function decodePayload(str) {
   const bin = atob(b64);
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  const [g, r] = new TextDecoder().decode(bytes).split("|");
-  return { g, r };
+  const [g, r, m, t] = new TextDecoder().decode(bytes).split("|");
+  return { g, r, m, t };
 }
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -364,8 +366,16 @@ window.addEventListener("DOMContentLoaded", () => {
       if (data && data.g && data.r) {
         document.getElementById("view-setup").classList.add("hidden");
         document.getElementById("view-reveal").classList.remove("hidden");
+        if (data.t && data.t.trim() !== "") {
+          document.getElementById("reveal-title").textContent = "🎁 " + data.t;
+        }
         document.getElementById("reveal-giver").textContent = data.g;
         document.getElementById("reveal-target").textContent = data.r;
+        if (data.m && data.m.trim() !== "") {
+          const noteEl = document.getElementById("reveal-note");
+          noteEl.textContent = data.m;
+          noteEl.classList.remove("hidden");
+        }
       }
     } catch (e) {
       console.error("Enlace inválido", e);
@@ -520,16 +530,16 @@ window.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const title = document.getElementById("event-title").value.trim() || "Amigo Invisible";
-      const note = document.getElementById("event-note").value.trim();
-      const baseUrl = window.location.origin + window.location.pathname;
+      const title = document.getElementById("event-title")?.value.trim() || "";
+const note = document.getElementById("event-note")?.value.trim() || "";
+const baseUrl = window.location.origin + window.location.pathname;
 
-      const resultsList = document.getElementById("results-list");
-      resultsList.innerHTML = "";
+const resultsList = document.getElementById("results-list");
+resultsList.innerHTML = "";
 
-     participants.forEach((giver, idx) => {
+participants.forEach((giver, idx) => {
   const receiver = receivers[idx];
-  const token = encodePayload(giver, receiver);
+  const token = encodePayload(giver, receiver, note, title);
   const link = `${baseUrl}#${token}`;
   const waText = encodeURIComponent(`🎁 ¡Hola ${giver}! Este es tu enlace privado del Amigo Invisible:\n${link}`);
 
